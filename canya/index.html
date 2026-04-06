@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>подарок для сашика</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --pink: #ffd6e7;
+      --blue: #d8edff;
+      --peach: #ffe8d8;
+      --text: #8a2b45;
+      --shadow: 0 14px 34px rgba(154, 168, 182, 0.18);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; font-family: Inter, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='32' viewBox='0 0 36 32'%3E%3Cpath d='M18 29s-11-6.9-15-13.2C0.5 12 1.6 6.8 6.2 4.5c4-2 7.6-.2 9.8 2.9 2.2-3.1 5.8-4.9 9.8-2.9 4.6 2.3 5.7 7.5 3.2 11.3C29 22.1 18 29 18 29z' fill='%236b1f33' fill-opacity='0.11'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #fff9fb 0%, #ffffff 100%);
+      background-size: 36px 32px, 100% 100%;
+      background-repeat: repeat, no-repeat;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+    }
+    .phone {
+      width: min(100%, 420px);
+      height: min(100vh - 24px, 920px);
+      border-radius: 32px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+      backdrop-filter: blur(6px);
+      position: relative;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .phone::-webkit-scrollbar { width: 0; height: 0; }
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      bottom: -18px;
+      border-radius: 999px;
+      background: rgba(217, 230, 247, 0.32);
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      from { transform: translateY(0) scale(.7); opacity: 0; }
+      20% { opacity: .6; }
+      to { transform: translateY(-120vh) scale(1.1); opacity: 0; }
+    }
+
+    .screen {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 44px 26px;
+      position: relative;
+      z-index: 1;
+      gap: 18px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    .ticket-screen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+    h1, p { margin: 0; line-height: 1.5; color: var(--text); }
+    h1 { font-size: 1.75rem; font-weight: 600; }
+    p { font-size: 1.2rem; font-weight: 500; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px) scale(.98);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+    .reveal.show { opacity: 1; transform: translateY(0) scale(1); }
+    .reveal > h1,
+    .reveal > p {
+      display: inline-block;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(107, 31, 51, 0.12);
+    }
+
+    .hold-btn {
+      width: 230px;
+      height: 66px;
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 1.2rem;
+      color: var(--text);
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow:
+        0 10px 25px rgba(147, 167, 186, 0.22),
+        0 2px 8px rgba(255, 214, 231, 0.2);
+      touch-action: manipulation;
+    }
+    .hold-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(216, 237, 255, 0.1) 0%, rgba(255, 214, 231, 0.08) 50%, rgba(255, 232, 216, 0.1) 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hold-progress {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(105deg, rgba(216, 237, 255, 0.09) 0%, rgba(255, 214, 231, 0.08) 50%, rgba(255, 232, 216, 0.09) 100%);
+      transition: transform .06s linear;
+    }
+    .hold-label { position: relative; z-index: 1; }
+
+    .scratch-box {
+      width: min(320px, 100%);
+      height: 250px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      box-shadow:
+        0 12px 30px rgba(147, 167, 186, 0.2),
+        0 2px 8px rgba(255, 214, 231, 0.18);
+    }
+    .scratch-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(125deg, rgba(216, 237, 255, 0.08) 0%, rgba(255, 214, 231, 0.08) 48%, rgba(255, 232, 216, 0.08) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .scratch-text {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      z-index: 1;
+      color: var(--text);
+    }
+    .scratch-text span,
+    .scratch-text {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 14px;
+      padding: 10px 14px;
+      width: fit-content;
+      height: fit-content;
+      margin: auto;
+      box-shadow: 0 8px 24px rgba(107, 31, 51, 0.1);
+    }
+    .dance-img {
+      width: min(220px, 78%);
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(107, 31, 51, 0.16);
+      animation: dance 1.5s ease-in-out infinite;
+      transform-origin: center center;
+    }
+    .hold-illustration {
+      margin-bottom: 12px;
+    }
+    .scratch-photo {
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      z-index: 1;
+    }
+    .scratch-photo.dance-img {
+      animation: dance-scratch 1.5s ease-in-out infinite;
+    }
+    .scratch-photo.show {
+      opacity: 1;
+    }
+    @keyframes dance {
+      0% {
+        transform: translateY(0) rotate(-5deg);
+      }
+      25% {
+        transform: translateY(-6px) rotate(4deg);
+      }
+      50% {
+        transform: translateY(0) rotate(-4deg);
+      }
+      75% {
+        transform: translateY(-5px) rotate(5deg);
+      }
+      100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+    }
+    @keyframes dance-scratch {
+      0% {
+        transform: translate(-50%, -50%) translateY(0) rotate(-5deg);
+      }
+      25% {
+        transform: translate(-50%, -50%) translateY(-6px) rotate(4deg);
+      }
+      50% {
+        transform: translate(-50%, -50%) translateY(0) rotate(-4deg);
+      }
+      75% {
+        transform: translate(-50%, -50%) translateY(-5px) rotate(5deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) translateY(0) rotate(-5deg);
+      }
+    }
+    .plane {
+      display: inline-block;
+      animation: fly 1.3s ease-in-out infinite alternate;
+    }
+    @keyframes fly {
+      from { transform: translateY(0) translateX(0) rotate(-5deg); }
+      to { transform: translateY(-4px) translateX(8px) rotate(2deg); }
+    }
+    #scratch {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      cursor: grab;
+    }
+
+    .ticket {
+      width: min(320px, 100%);
+      text-align: left;
+      background: #fff;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      padding: 24px 20px;
+      box-shadow:
+        0 12px 30px rgba(147, 167, 186, 0.2),
+        0 2px 8px rgba(255, 214, 231, 0.18);
+      opacity: 0;
+      transform: translateY(38px) scale(.95);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .ticket.show { opacity: 1; transform: translateY(0) scale(1); }
+    .ticket > * { position: relative; z-index: 1; }
+    .ticket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(130deg, rgba(216, 237, 255, 0.08) 0%, rgba(255, 214, 231, 0.07) 50%, rgba(255, 232, 216, 0.08) 100%);
+      pointer-events: none;
+    }
+    .ticket-top { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .ticket-route { font-size: 1rem; margin-bottom: 16px; color: #7a4152; }
+    .ticket-date, .ticket-for { margin-bottom: 8px; }
+    .ticket-divider {
+      height: 1px;
+      margin: 14px 0;
+      background: linear-gradient(to right, #d4e7f9, #ffd6e7);
+    }
+    .ticket-bottom { display: flex; justify-content: space-between; gap: 10px; font-size: .95rem; }
+    .ticket-date, .ticket-for, .ticket-bottom { color: var(--text); }
+    .final {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .final-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .tiny-heart {
+      font-size: 0.78rem;
+      color: var(--text);
+      opacity: 0.72;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="phone" id="phone">
+      <div class="particles" id="particles"></div>
+
+      <section class="screen">
+        <div class="reveal show"><h1>сашик, у меня для тебя кое-что есть</h1></div>
+      </section>
+
+      <section class="screen">
+        <div class="reveal show"><p>мы уже почти год вместе</p></div>
+      </section>
+
+      <section class="screen">
+        <div class="reveal show">
+          <p>и мне с тобой очень хорошо</p>
+        </div>
+      </section>
+
+      <section class="screen">
+        <div class="reveal show">
+          <p>я долго думала,<br>что тебе подарить</p>
+        </div>
+      </section>
+
+      <section class="screen">
+        <img class="dance-img hold-illustration" src="./картинки/1.jpg" alt="подарочная картинка" />
+        <button class="hold-btn" id="holdBtn" type="button">
+          <span class="hold-progress" id="holdProgress"></span>
+          <span class="hold-label" id="holdLabel">подержи</span>
+        </button>
+      </section>
+
+      <section class="screen">
+        <div class="reveal" id="giftText">
+          <p>и решила,<br>что лучшим подарком на нашу первую годовщину будет —<br>время проведенное вместе</p>
+        </div>
+      </section>
+
+      <section class="screen">
+        <div class="scratch-box" id="scratchBox">
+          <div class="scratch-text" id="scratchText">сотри ✨</div>
+          <img class="dance-img scratch-photo" id="scratchPhoto" src="./картинки/2.jpg" alt="секретная картинка" />
+          <canvas id="scratch"></canvas>
+        </div>
+      </section>
+
+      <section class="screen ticket-screen">
+        <div class="ticket" id="ticket">
+          <div class="ticket-top">SGC ✈️ LED</div>
+          <div class="ticket-route">Surgut → Saint Petersburg</div>
+          <div class="ticket-date">02.06.2026</div>
+          <div class="ticket-for">for: сашик</div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-bottom">
+            <span>gate: together</span>
+            <span>seat: рядом со мной</span>
+          </div>
+        </div>
+        <div class="reveal" id="finalLove">
+          <div class="final-wrap">
+            <p class="final">люблю безумно</p>
+            <span class="tiny-heart">❤</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const phone = document.getElementById("phone");
+    const sections = Array.from(phone.querySelectorAll(".screen"));
+    let currentIndex = 0;
+    let snapping = false;
+    let touchStartY = 0;
+
+    function goTo(index) {
+      const next = Math.max(0, Math.min(index, sections.length - 1));
+      if (snapping || next === currentIndex) return;
+      snapping = true;
+      currentIndex = next;
+      sections[next].scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => { snapping = false; }, 520);
+    }
+
+    phone.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) < 14) return;
+      e.preventDefault();
+      goTo(currentIndex + (e.deltaY > 0 ? 1 : -1));
+    }, { passive: false });
+
+    phone.addEventListener("touchstart", (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    phone.addEventListener("touchend", (e) => {
+      const delta = touchStartY - e.changedTouches[0].clientY;
+      if (Math.abs(delta) < 35 || snapping) return;
+      goTo(currentIndex + (delta > 0 ? 1 : -1));
+    }, { passive: true });
+
+    phone.addEventListener("scroll", () => {
+      const center = phone.scrollTop + phone.clientHeight / 2;
+      let nearest = 0;
+      let minDist = Infinity;
+      sections.forEach((s, idx) => {
+        const c = s.offsetTop + s.clientHeight / 2;
+        const d = Math.abs(c - center);
+        if (d < minDist) { minDist = d; nearest = idx; }
+      });
+      currentIndex = nearest;
+    }, { passive: true });
+
+    // Particles
+    const particles = document.getElementById("particles");
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement("span");
+      el.className = "particle";
+      const size = 4 + (i % 4) * 2;
+      el.style.left = ((i * 37) % 100) + "%";
+      el.style.width = size + "px";
+      el.style.height = size + "px";
+      el.style.animationDuration = (6 + (i % 5)) + "s";
+      el.style.animationDelay = ((i % 6) * 0.5) + "s";
+      particles.appendChild(el);
+    }
+
+    // Hold button
+    const holdBtn = document.getElementById("holdBtn");
+    const holdProgress = document.getElementById("holdProgress");
+    const holdLabel = document.getElementById("holdLabel");
+    const giftText = document.getElementById("giftText");
+    let holdStart = 0;
+    let holdRAF = null;
+    let holdDone = false;
+
+    function holdTick(now) {
+      if (!holdStart) return;
+      const progress = Math.min((now - holdStart) / 2000, 1);
+      holdProgress.style.transform = "scaleX(" + progress + ")";
+      if (progress >= 1 && !holdDone) {
+        holdDone = true;
+        holdLabel.textContent = "готово";
+        giftText.classList.add("show");
+        setTimeout(() => goTo(5), 700);
+        return;
+      }
+      holdRAF = requestAnimationFrame(holdTick);
+    }
+    function holdStartFn(e) {
+      e.preventDefault();
+      if (holdDone) return;
+      holdStart = performance.now();
+      holdRAF = requestAnimationFrame(holdTick);
+    }
+    function holdStopFn() {
+      if (holdDone) return;
+      holdStart = 0;
+      if (holdRAF) cancelAnimationFrame(holdRAF);
+      holdProgress.style.transform = "scaleX(0)";
+    }
+    holdBtn.addEventListener("mousedown", holdStartFn);
+    holdBtn.addEventListener("touchstart", holdStartFn, { passive: false });
+    ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach(evt =>
+      holdBtn.addEventListener(evt, holdStopFn)
+    );
+
+    // Scratch card
+    const scratchBox = document.getElementById("scratchBox");
+    const scratchText = document.getElementById("scratchText");
+    const scratchPhoto = document.getElementById("scratchPhoto");
+    const ticket = document.getElementById("ticket");
+    const finalLove = document.getElementById("finalLove");
+    const canvas = document.getElementById("scratch");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    let down = false;
+    let scratchDone = false;
+
+    function resizeScratch() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = scratchBox.clientWidth;
+      const h = scratchBox.clientHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "rgba(216,237,255,0.32)");
+      g.addColorStop(0.5, "rgba(255,214,231,0.3)");
+      g.addColorStop(1, "rgba(255,232,216,0.32)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }
+    resizeScratch();
+    window.addEventListener("resize", resizeScratch);
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      if (e.touches && e.touches[0]) {
+        return { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
+      }
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+    function erase(e) {
+      if (scratchDone) return;
+      const p = getPos(e);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let tr = 0;
+      for (let i = 3; i < data.length; i += 4) if (data[i] < 18) tr++;
+      const ratio = tr / (canvas.width * canvas.height);
+      if (ratio > 0.45) {
+        scratchDone = true;
+        canvas.style.transition = "opacity .6s ease";
+        canvas.style.opacity = "0";
+        scratchPhoto.classList.add("show");
+        setTimeout(() => { scratchText.textContent = "мы проведём это время вместе"; }, 700);
+        setTimeout(() => { scratchText.innerHTML = "в санкт-петербурге <span class='plane'>✈️</span>"; }, 1700);
+        setTimeout(() => {
+          ticket.classList.add("show");
+          finalLove.classList.add("show");
+          goTo(7);
+        }, 2200);
+      }
+    }
+
+    canvas.addEventListener("mousedown", e => { down = true; erase(e); });
+    canvas.addEventListener("mousemove", e => down && erase(e));
+    window.addEventListener("mouseup", () => down = false);
+    canvas.addEventListener("touchstart", e => { down = true; erase(e); }, { passive: true });
+    canvas.addEventListener("touchmove", e => {
+      if (!down) return;
+      e.preventDefault();
+      erase(e);
+    }, { passive: false });
+    window.addEventListener("touchend", () => down = false);
+  </script>
+</body>
+</html>

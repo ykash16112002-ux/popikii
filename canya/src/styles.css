@@ -1,0 +1,293 @@
+:root {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #213547;
+  background: #eaf4ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #eaf4ff;
+  color: #213547;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 10%, #f8fbff 0%, rgba(248, 251, 255, 0) 40%),
+    radial-gradient(circle at 80% 20%, rgba(255, 214, 231, 0.22) 0%, rgba(255, 214, 231, 0) 38%),
+    linear-gradient(180deg, #eef6ff 0%, #eaf4ff 100%);
+  z-index: -1;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.mobile-frame {
+  position: relative;
+  width: min(100%, 420px);
+  height: 100vh;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(250, 253, 255, 0.88) 100%);
+  border-radius: 32px;
+  box-shadow: 0 14px 42px rgba(109, 151, 196, 0.2);
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+
+.story-scroll {
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.story-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.particle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  animation-name: rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-120vh) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.screen {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 42px 26px;
+  position: relative;
+  z-index: 2;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+h1,
+p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+p {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.hold-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 220px;
+  height: 64px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.2rem;
+  color: #1d3752;
+  background: linear-gradient(100deg, #c3e1ff 0%, #ffd6e7 100%);
+  box-shadow: 0 10px 24px rgba(123, 170, 215, 0.34);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.hold-progress {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.45);
+  transition: transform 0.06s linear;
+  z-index: 0;
+}
+
+.hold-label {
+  position: relative;
+  z-index: 1;
+}
+
+.hold-btn.done {
+  box-shadow: 0 10px 26px rgba(242, 136, 185, 0.42);
+}
+
+.scratch-section {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.scratch-card {
+  position: relative;
+  width: min(320px, 100%);
+  height: 210px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(123, 170, 215, 0.23);
+  overflow: hidden;
+}
+
+.scratch-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2c4965;
+  transition: opacity 0.5s ease;
+}
+
+.scratch-layer {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.scratch-layer.done {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.plane {
+  display: inline-block;
+  animation: fly 1.25s ease-in-out infinite alternate;
+}
+
+@keyframes fly {
+  from {
+    transform: translateY(0) translateX(0) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-4px) translateX(8px) rotate(2deg);
+  }
+}
+
+.ticket-screen {
+  gap: 28px;
+}
+
+.ticket-card {
+  width: min(320px, 100%);
+  background: white;
+  border-radius: 24px;
+  padding: 24px 20px;
+  box-shadow: 0 12px 30px rgba(123, 170, 215, 0.24);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(36px) scale(0.95);
+  transition: transform 0.7s ease, opacity 0.7s ease;
+}
+
+.show-ticket .ticket-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ticket-top {
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.ticket-route {
+  font-size: 1rem;
+  color: #476684;
+  margin-bottom: 18px;
+}
+
+.ticket-date,
+.ticket-for {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.ticket-divider {
+  width: 100%;
+  height: 1px;
+  margin: 14px 0;
+  background: linear-gradient(to right, #d4e7f9, #ffd6e7);
+}
+
+.ticket-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.final-love p {
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+@media (min-width: 421px) {
+  .mobile-frame {
+    height: calc(100vh - 24px);
+    max-height: 920px;
+  }
+}
